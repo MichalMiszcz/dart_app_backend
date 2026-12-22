@@ -9,21 +9,21 @@ Commit after each working step. Tick the boxes as you go.
 ## Setup
 
 - [x] Spring Boot project with Java 25
-- [ ] Run `git init` and make the first commit
-- [ ] Install Node.js LTS (needed from step 4)
+- [x] Run `git init` and make the first commit
+- [x] Install Node.js LTS (needed from step 4)
 
 ## Step 1: Scoring for one player, one leg
 
 *Learn: classes, records, enums, exceptions, JUnit tests*
 
-- [ ] Create the package `com.example.dartappbackend.game`
-- [ ] Add the `GameConfig` record: `numberOfPlayers`, `startingScore`, `legsToWinSet`, `setsToWinMatch`
-- [ ] Write `PlayerScore` with `getRemaining()` and `submitTurn(int points)`
-- [ ] Write one test per rule:
-  - [ ] A normal turn subtracts the points (501 - 60 = 441)
-  - [ ] Going below 0 is a bust, so the score stays as it was
-  - [ ] Exactly 0 wins the leg
-  - [ ] Below 0 or above 180 throws `IllegalArgumentException`
+- [x] Create the package `com.example.dartappbackend.game`
+- [x] Add the `GameConfig` record: `numberOfPlayers`, `startingScore`, `legsToWinSet`, `setsToWinMatch`
+- [x] Write `PlayerScore` with `getRemaining()` and `submitTurn(int points)`
+- [x] Write one test per rule:
+  - [x] A normal turn subtracts the points (501 - 60 = 441)
+  - [x] Going below 0 is a bust, so the score stays as it was
+  - [x] Exactly 0 wins the leg
+  - [x] Below 0 or above 180 throws `IllegalArgumentException`
 
 Run the tests with the green arrow in IntelliJ, or `.\mvnw.cmd test`.
 
