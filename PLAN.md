@@ -31,11 +31,11 @@ Run the tests with the green arrow in IntelliJ, or `.\mvnw.cmd test`.
 
 *Learn: collections, splitting up responsibilities*
 
-- [ ] Several players taking turns
-- [ ] Winning a leg resets the scores and starts the next leg
-- [ ] Winning enough legs wins a set
-- [ ] Winning enough sets wins the match
-- [ ] The starting player changes each leg
+- [x] Several players taking throws during turns
+- [x] Winning a leg resets the scores and starts the next leg
+- [x] Winning enough legs wins a set
+- [x] Winning enough sets wins the match
+- [x] The starting player changes each leg
 - [ ] Tests for all of the above
 
 ## Step 3: REST API
@@ -67,11 +67,6 @@ Run the tests with the green arrow in IntelliJ, or `.\mvnw.cmd test`.
 - [ ] Undo the last turn
 - [ ] Statistics, such as the three-dart average
 - [ ] Enter individual darts and support double-out
-
-## Decisions
-
-- The first version takes the total of a three-dart turn (e.g. 60), not individual darts.
-- Double-out waits until step 5, because checking it needs individual darts.
 
 ## Notes
 
