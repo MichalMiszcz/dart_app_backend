@@ -113,4 +113,6 @@ public class Match {
     }
 
     public int getStartingPlayerId() { return startingPlayerId; }
+
+    public int getCurrentPlayerId() { return currentPlayerId; }
 }

@@ -4,8 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchTest {
 
@@ -29,6 +28,8 @@ public class MatchTest {
         match.submitThrow(20);
 
         assertEquals(0, players.getFirst().getLegs());
+        assertEquals(40, players.getFirst().getRemaining());
+        assertEquals(41, players.get(1).getRemaining());
     }
 
     @Test
@@ -37,27 +38,42 @@ public class MatchTest {
         match.submitThrow(20);
         match.submitThrow(21);
         match.submitThrow(60);
-        match.submitThrow(20);
-        match.submitThrow(21);
+        match.submitThrow(41);
 
         assertEquals(gameConfig.startingScore(), players.getFirst().getRemaining());
     }
 
     @Test
+    void resetScoreAfterBust() {
+        match.submitThrow(20);
+        match.submitThrow(20);
+        match.submitThrow(21);
+        match.submitThrow(60);
+        match.submitThrow(60);
+
+        assertEquals(gameConfig.startingScore(), players.get(1).getRemaining());
+        assertEquals(0, match.getCurrentPlayerId());
+    }
+
+    @Test
     void changingPlayerAfterLeg() {
-        assertEquals(0, match.getStartingPlayerId());
+        assertEquals(0, match.getCurrentPlayerId());
 
         match.submitThrow(60);
+        match.submitThrow(41);
+
+        assertEquals(1, match.getCurrentPlayerId());
+
         match.submitThrow(20);
         match.submitThrow(21);
+        match.submitThrow(21);
 
-        assertEquals(1, match.getStartingPlayerId());
+        assertEquals(gameConfig.startingScore(), players.getFirst().getRemaining());
 
         match.submitThrow(60);
-        match.submitThrow(20);
-        match.submitThrow(21);
+        match.submitThrow(41);
 
-        assertEquals(0, match.getStartingPlayerId());
+        assertEquals(0, match.getCurrentPlayerId());
     }
 
     @Test
@@ -85,6 +101,8 @@ public class MatchTest {
         match.submitThrow(21);
 
         assertEquals(1, players.getFirst().getSets());
+        assertEquals(0, players.getFirst().getLegs());
+        assertEquals(0, players.get(1).getLegs());
     }
 
     @Test
@@ -105,11 +123,11 @@ public class MatchTest {
         match.submitThrow(20);
         match.submitThrow(20);
         match.submitThrow(60);
-        match.submitThrow(20);
-        match.submitThrow(21);
+        match.submitThrow(41);
 
         assertTrue(match.isMatchFinished());
         assertEquals(match.getWinner(), players.getFirst());
-    }
 
+        assertThrows(IllegalStateException.class, () -> match.submitThrow(41));
+    }
 }
