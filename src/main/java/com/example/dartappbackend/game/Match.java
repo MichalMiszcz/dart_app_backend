@@ -10,6 +10,7 @@ public class Match {
 
     private int currentPlayerId;
     private int startingPlayerId;
+    private PlayerScore winner;
 
     public Match(GameConfig gameConfig) {
         this.gameConfig = gameConfig;
@@ -25,8 +26,15 @@ public class Match {
     private void checkIfPlayerWon(PlayerScore playerScore) {
         if (playerScore.getSets() >= gameConfig.setsToWinMatch()){
             matchFinished = true;
+            winner = playerScore;
         }
     }
+
+    public PlayerScore getWinner() {
+        return winner;
+    }
+
+    public boolean isMatchFinished() { return matchFinished; }
 
     private void newSet() {
         for (PlayerScore player : players){
@@ -103,4 +111,6 @@ public class Match {
     public ArrayList<PlayerScore> getPlayers() {
         return players;
     }
+
+    public int getStartingPlayerId() { return startingPlayerId; }
 }

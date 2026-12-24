@@ -36,7 +36,7 @@ Run the tests with the green arrow in IntelliJ, or `.\mvnw.cmd test`.
 - [x] Winning enough legs wins a set
 - [x] Winning enough sets wins the match
 - [x] The starting player changes each leg
-- [ ] Tests for all of the above
+- [x] Tests for all of the above
 
 ## Step 3: REST API
 
