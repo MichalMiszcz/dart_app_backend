@@ -1,10 +1,12 @@
 package com.example.dartappbackend.game;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Match {
     private final ArrayList<PlayerScore> players = new ArrayList<>();
     private final GameConfig gameConfig;
+    private final List<Integer> possibleStartingScores = List.of(101, 201, 301, 401, 501);
 
     private boolean matchFinished;
 
@@ -13,6 +15,8 @@ public class Match {
     private PlayerScore winner;
 
     public Match(GameConfig gameConfig) {
+        checkConfig(gameConfig);
+
         this.gameConfig = gameConfig;
 
         for (int i = 0; i < gameConfig.numberOfPlayers(); i++) {
@@ -21,6 +25,24 @@ public class Match {
 
         matchFinished = false;
         currentPlayerId = 0;
+    }
+
+    private void checkConfig(GameConfig gameConfig) {
+        if (gameConfig.numberOfPlayers() < 1) {
+            throw new IllegalArgumentException("There must be at least 1 player");
+        }
+
+        if (!possibleStartingScores.contains(gameConfig.startingScore())) {
+            throw new IllegalArgumentException("Starting score must be one of following: " + possibleStartingScores);
+        }
+
+        if (gameConfig.legsToWinSet() < 1 || gameConfig.legsToWinSet() > 5) {
+            throw new IllegalArgumentException("Legs to win set can have values from 1 to 5");
+        }
+
+        if (gameConfig.setsToWinMatch() < 1 || gameConfig.setsToWinMatch() > 5) {
+            throw new IllegalArgumentException("Sets to win match can have values from 1 to 5");
+        }
     }
 
     private void checkIfPlayerWon(PlayerScore playerScore) {
@@ -111,8 +133,6 @@ public class Match {
     public ArrayList<PlayerScore> getPlayers() {
         return players;
     }
-
-    public int getStartingPlayerId() { return startingPlayerId; }
 
     public int getCurrentPlayerId() { return currentPlayerId; }
 }
