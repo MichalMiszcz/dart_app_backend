@@ -45,9 +45,9 @@ Run the tests with the green arrow in IntelliJ, or `.\mvnw.cmd test`.
 - [x] Keep games in memory in a `Map`
 - [x] `POST /api/games` creates a game from the settings
 - [x] `GET /api/games/{id}` returns the current state
-- [x] `POST /api/games/{id}/turns` submits a turn
+- [x] `POST /api/games/{id}/throws` submits a throw
 - [x] Validate input and return clear errors
-- [ ] Tests for the endpoints
+- [x] Tests for the endpoints
 
 ## Step 4: Vue frontend
 
