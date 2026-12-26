@@ -130,4 +130,15 @@ public class MatchTest {
 
         assertThrows(IllegalStateException.class, () -> match.submitThrow(41));
     }
+
+    @Test
+    void gameConfigTest() {
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(0, 501, 1, 2)));
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(1, 500, 1, 7)));
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(1, 0, 1, 7)));
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(1, 501, 6, 2)));
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(1, 501, 0, 2)));
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(1, 501, 1, -2)));
+        assertThrows(IllegalArgumentException.class, () -> new Match(new GameConfig(1, 501, 1, 7)));
+    }
 }
