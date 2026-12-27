@@ -28,8 +28,8 @@ public class Match {
     }
 
     private void checkConfig(GameConfig gameConfig) {
-        if (gameConfig.numberOfPlayers() < 1) {
-            throw new IllegalArgumentException("There must be at least 1 player");
+        if (gameConfig.numberOfPlayers() < 1 || gameConfig.numberOfPlayers() > 99) {
+            throw new IllegalArgumentException("There must be between 1 and 99 players");
         }
 
         if (!possibleStartingScores.contains(gameConfig.startingScore())) {
